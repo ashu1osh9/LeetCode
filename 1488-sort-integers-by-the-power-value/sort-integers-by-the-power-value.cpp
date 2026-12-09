@@ -4,20 +4,21 @@ public:
         if(x == 1) return 0;
 
         
-            int res = 0;
+            int even = 0;
+            int odd = 0;
 
 
         if(x % 2 == 0){
 
-            res = 1 +  solve(x/2);
+            even = 1 +  solve(x/2);
             
         }else{
 
-            res = 1 + solve(3*x + 1);
+            odd = 1 + solve(3*x + 1);
         }
 
 
-        return res ;
+        return even + odd ;
         
 
 
