@@ -23,23 +23,6 @@ public:
         // return nums;
         unordered_map<int,int>map;
 
-        // for(int i = 0;i<operations.size();i++){
-
-        //     map[operations[i][0]] = operations[i][1]; 
-        // }
-
-        // for(int i = 0;i<nums.size();i++){
-        //     int val = nums[i];
-
-        //     if(map.find(val)!=map.end()){
-        //         auto res = map.find(val);
-        //         nums[i] = res->second;
-        //         break; 
-        //     }
-        // }
-
-        // return nums;
-
 // TC = O(N)
         for(int i = 0;i<nums.size();i++){
             map[nums[i]] = i;
