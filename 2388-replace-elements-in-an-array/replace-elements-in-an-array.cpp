@@ -40,7 +40,7 @@ public:
 
         // return nums;
 
-
+// TC = O(N)
         for(int i = 0;i<nums.size();i++){
             map[nums[i]] = i;
         }
