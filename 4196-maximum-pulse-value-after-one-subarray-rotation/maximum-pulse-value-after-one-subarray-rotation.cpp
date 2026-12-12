@@ -1,46 +1,43 @@
 class Solution {
-    using ll = long long;
-
 public:
     long long maxValue(vector<int>& nums) {
+        
         int n = nums.size();
 
-        if(n == 1) return nums[0];
+        // Step 1: Negate elements at odd indices
+        vector<long long> a(n);
 
-        if(n == 2)
-            return max(nums[0] - nums[1], nums[1] - nums[0]);
-
-        ll total = 0;
-
-        for(int i = 0; i < n; ++i) {
-            if(i & 1) total -= nums[i];
-            else total += nums[i];
+        for(int i = 0; i < n; i++) {
+            if(i % 2 == 1) a[i] = -nums[i];
+            else a[i] = nums[i];
         }
 
-        ll max_sum = max(total, total - 2LL * (nums[0] - nums[1]));
+        long long half_delta = 0;
 
-        ll max_even_prefix_sum = nums[0];
-        ll max_odd_prefix_sum = max(0, nums[0] - nums[1]);
+        // Step 2: Process two arrays:
+        // Original transformed array and array starting from index 1
 
-        ll sum = nums[0] - nums[1];
+        for(int start = 0; start <= 1; start++) {
 
-        for(int i = 2; i < n; ++i) {
-            if(i & 1) { // Odd --> Negative
-                sum -= nums[i];
+            long long curr_sum = 0;
 
-                max_sum = max(max_sum, total - 2LL * (sum - max_odd_prefix_sum));
+            for(int i = start; i + 1 < n; i += 2) {
 
-                max_odd_prefix_sum = max(max_odd_prefix_sum, sum);
-            }
-            else { // Even --> Positive
-                sum += nums[i];
+                long long pair_sum = a[i] + a[i + 1];
 
-                max_sum = max(max_sum, total - 2LL * (sum - max_even_prefix_sum));
+                curr_sum = min(curr_sum + pair_sum, pair_sum);
 
-                max_even_prefix_sum = max(max_even_prefix_sum, sum);
+                half_delta = min(half_delta, curr_sum);
             }
         }
 
-        return max_sum;
+        // Step 3: Calculate maximum pulse
+        long long total = 0;
+
+        for(int i = 0; i < n; i++) {
+            total += a[i];
+        }
+
+        return total - 2 * half_delta;
     }
 };
