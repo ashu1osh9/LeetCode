@@ -34,6 +34,8 @@
 // tabulation 
 
 
+// Base case, inner loop aur answer — Forward (0 → n-1)
+
 // class Solution {
 // public:
 //     int minFallingPathSum(vector<vector<int>>& matrix) {
@@ -72,7 +74,7 @@
 //     }
 // };
 
-// j = n-1 se kiya 
+// Base case aur inner loop — Reverse (n-1 → 0), answer Forward (0 → n-1)
 
 // class Solution {
 // public:
@@ -113,7 +115,7 @@
 // };
 
 
-// n-1 → 0 tino jagah 
+//Teeno jagah Reverse (n-1 → 0)
 
 class Solution {
 public:
